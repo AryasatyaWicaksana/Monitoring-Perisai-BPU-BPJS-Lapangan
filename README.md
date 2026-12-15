@@ -1,6 +1,21 @@
-# Monitoring PERISAI & Kepesertaan BPU — ARK BPJS Ketenagakerjaan
+# Monitoring Internal Aktivitas Lapangan & PERISAI Binaan Mentor
+**Kecamatan Medan Amplas, Medan Labuhan, dan Medan Polonia — BPJS Ketenagakerjaan Cabang Medan Kota**
 
-Aplikasi web dashboard sederhana berbasis **Python Streamlit + SQLite** untuk membantu koordinator di bidang **ARK (Account Representative Khusus)** memantau kinerja **Anak Lapangan** dalam membina **Kepling (Kepala Lingkungan)** sebagai agen **PERISAI** dan mengakuisisi peserta **BPU**.
+Aplikasi web *dashboard* internal berbasis **Python Streamlit + SQLite** yang dirancang untuk membantu koordinator/mentor di bidang **ARK (Account Representative Khusus)** memantau kinerja **Anak Lapangan** dalam membina **Kepling (Kepala Lingkungan)** sebagai agen **PERISAI** serta mengakuisisi peserta **BPU (Bukan Penerima Upah)** pada wilayah binaan **Kecamatan Medan Amplas, Medan Labuhan, dan Medan Polonia**.
+
+---
+
+## Fitur Utama
+
+* **Dashboard Ringkasan Kinerja:** Menampilkan metrik utama progres pembinaan Kepling, aktivitas kunjungan lapangan, serta realisasi akuisisi peserta BPU per wilayah kecamatan binaan.
+* **Monitoring Tim & Anak Lapangan:** Memantau aktivitas harian dan capaian masing-masing anak lapangan di bawah koordinasi mentor ARK.
+* **Manajemen Pembinaan Kepling (PERISAI):** Mencatat status aktivasi, pendampingan, dan progres Kepling yang dibina sebagai agen PERISAI.
+* **Data Kunjungan & Akuisisi Peserta BPU:** Merekam riwayat kunjungan lapangan dan pendataan calon/peserta baru segmen BPU secara terstruktur.
+* **Sinkronisasi Google Sheets & Seed Data:** Mendukung inisialisasi data awal (`data/master_seed.xlsx`) dan sinkronisasi dengan *master data* Google Sheets lapangan (`src/gsheet_sync.py`).
+* **Ekspor Laporan PDF:** Menghasilkan rekapitulasi laporan pemantauan aktivitas lapangan dan akuisisi BPU secara otomatis dalam format PDF (`src/pdf_report.py`).
+* **Autentikasi Pengguna Internal:** Membatasi akses aplikasi hanya untuk koordinator/mentor ARK dan tim internal binaan (`src/auth.py`).
+
+---
 
 ## Struktur Projek
 
@@ -41,11 +56,10 @@ Aplikasi web dashboard sederhana berbasis **Python Streamlit + SQLite** untuk me
 
 ## Akun Login Bawaan
 
-Saat pertama kali dijalankan, database otomatis terisi **222 data Kepling** dan **19 PIC/Pembina** dari 3 kecamatan (**Medan Polonia, Medan Amplas, Medan Labuhan**):
 
 | Peran | Username | Password |
 | --- | --- | --- |
 | Koordinator / Admin ARK | `admin` | `admin123` |
-| PIC / Anak Lapangan (19 akun) | Nama depan huruf kecil (misal: `michael`, `romian`, `cindy`) | `lapangan123` |
+
 
 > Untuk mereset data demo, hapus file `data/bpjs_perisai.db` lalu jalankan ulang aplikasi.

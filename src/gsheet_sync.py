@@ -69,12 +69,19 @@ def _clean_int(val: Any) -> int | None:
 
 def _clean_bool(val: Any) -> int:
     """Parse boolean contact status into 1 (sudah) or 0 (belum)."""
-    if val is None or (isinstance(val, float) and pd.isna(val)) or pd.isna(val):
+    if val is None or pd.isna(val):
         return 0
     if isinstance(val, bool):
         return 1 if val else 0
+    if isinstance(val, (int, float)):
+        return 1 if val != 0 else 0
     text = str(val).strip().lower()
-    return 1 if text in {"true", "1", "ya", "yes", "sudah"} else 0
+    if text in {"true", "1", "1.0", "ya", "yes", "sudah", "✓", "✔"}:
+        return 1
+    try:
+        return 1 if float(text) != 0.0 else 0
+    except ValueError:
+        return 0
 
 
 def _split_wilayah(kode_wilayah: str, fallback_kecamatan: str) -> tuple[str, str, str]:
